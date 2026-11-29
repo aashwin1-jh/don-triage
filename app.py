@@ -190,7 +190,7 @@ import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.es
 mermaid.initialize({{startOnLoad: true}});</script>""", height=700, scrolling=True)
         with st.expander("Flowchart source (Mermaid)"):
             st.code(code, language="text")
-    for name in ("GOVERNANCE.md", "REFERENCE_DESIGN.md"):
+    for name in ("REFERENCE_DESIGN.md", "GOVERNANCE.md", "TABLETOP.md"):
         path = config.ROOT / "docs" / name
         if path.exists():
             with st.expander(name):

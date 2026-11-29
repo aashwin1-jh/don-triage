@@ -68,7 +68,7 @@ python -m src.pipeline --limit 3     # start small, then raise it; also writes d
 python -m src.briefing               # re-write the briefing from every verified record (one call)
 python -m src.digest                 # digest.csv + docs/digest.html
 streamlit run app.py                 # browse-mode dashboard (no API key needed)
-pytest                               # 55 offline tests, no API calls
+pytest                               # 69 offline tests, no API calls
 ```
 
 If the WHO API is unreachable from your network, save reports as JSON in `data/raw/` by hand (same shape as the cached files) and say so here.
@@ -78,14 +78,15 @@ If the WHO API is unreachable from your network, save reports as JSON in `data/r
 Not run yet. The evaluation compares the tool against a **gold set that the author labels by hand** (labels written by the model under test would be meaningless):
 
 ```bash
-python -m eval.make_template --limit 25   # blank template; fill in by hand
-# save as data/gold/gold_labels.json, then:
-python -m eval.run_eval                   # writes eval/results.md and eval/results.json
+python -m eval.make_template      # blank CSV sheet + a reading packet for the 25 reports in data/gold/gold_ids.txt
+# fill in the sheet by hand (docs/LABELING_GUIDE.md), save as data/gold/gold_labels.csv, then:
+python -m eval.csv_to_gold        # checks every row, writes data/gold/gold_labels.json
+python -m src.pipeline --gold     # run the tool on exactly those reports (about $1.60)
+python -m eval.run_eval           # writes eval/results.md and eval/results.json
+python -m scripts.make_badge      # refreshes the badges under the title
 ```
 
-```bash
-python -m scripts.make_badge              # after an eval: refreshes the badges under the title
-```
+The 25 reports were chosen from the titles and dates of the 40 newest DONs, without looking at model output. They cover single- and multi-country events, first notifications and updates, outbreak series followed over time, and many different diseases.
 
 Metrics: field accuracy, made-up-number rate, abstention accuracy, quote validity (exact substring), and triage agreement with the author's own priority labels. `who_risk_assessment` and `who_advice` are free text, so they are scored on stated-vs-not-stated only. Results will be pasted here with the gold-set size.
 
@@ -105,9 +106,31 @@ Metrics: field accuracy, made-up-number rate, abstention accuracy, quote validit
 - Triage depends on an illustrative profile, not a real agency's priorities.
 - English reports only; one source (WHO DON).
 
-## Governance
+## Connector (MCP)
 
-See [docs/GOVERNANCE.md](docs/GOVERNANCE.md) (draft; items marked `[CHECK]` need the author's confirmation).
+A read-only MCP server ([src/mcp_server.py](src/mcp_server.py)) lets Claude query the records directly, e.g. "which events this week are high priority?". It has three tools: `list_events(since_date, priority)`, `get_event(id)` (every value with its quote) and `search_events(query)`. It reads `records.json` only: no writes, no network, no key. Register it with Claude Code from the repo folder:
+
+```bash
+claude mcp add don-triage -- "$(pwd)/.venv/bin/python" "$(pwd)/src/mcp_server.py"
+```
+
+Then start a new Claude Code session and ask about this week's events.
+
+## Deploy the dashboard (Streamlit Community Cloud)
+
+The app is browse-only: it reads the committed `data/output/records.json`, `data/output/briefing.md` and (after an evaluation) `eval/results.json`, so no API key is needed online.
+
+1. Push the branch you want to show (normally `main`) to GitHub.
+2. At share.streamlit.io, choose **Create app**, pick this repo and branch, and set the main file to `app.py`. Under advanced settings, choose the newest Python version offered.
+3. Open the link in a private window and click through all three pages.
+4. Put the link at the top of this README and on your resume.
+
+## Documents
+
+- [docs/REFERENCE_DESIGN.md](docs/REFERENCE_DESIGN.md): how an agency would run it, with measured cost (about $0.065 a report, about $3 a year at WHO's volume), security, monitoring and a 3-phase rollout
+- [docs/TABLETOP.md](docs/TABLETOP.md): a 90-minute tabletop exercise for a team adopting the tool
+- [docs/GOVERNANCE.md](docs/GOVERNANCE.md): governance note (draft; items marked `[CHECK]` need the author's confirmation)
+- [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md): how the gold set is labeled
 
 ## AI assistance
 

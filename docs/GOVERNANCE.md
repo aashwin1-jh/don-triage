@@ -13,7 +13,7 @@ Helps a surveillance analyst scan WHO Disease Outbreak News faster by extracting
 
 ## What the AI does and does not do
 - **Does:** fill a fixed form (Agent 1), judge flagged fields (Agent 2, Level 2), draft a priority (Agent 3), and once per run write a short counts-and-gaps briefing from six fields of the verified records (Agent 4; it never sees report text, adds no outside facts, makes no recommendations; code checks its counts and the file is flagged if they are wrong).
-- **Does not:** decide anything, send anything to anyone, take actions, browse, or run on unverified records (triage is skipped for `needs_human`). The dashboard never calls the API.
+- **Does not:** decide anything, send anything to anyone, take actions, browse, or run on unverified records (triage is skipped for `needs_human`). The dashboard never calls the API. The MCP connector is read-only: it reads `records.json` and nothing else, with no network access and no key.
 
 ## Human oversight
 Every priority is labelled "DRAFT for human review". Records that fail verification twice are flagged `needs_human` and shown with the reasons. **[CHECK]** the "reviewed by" sign-off step is a process, not yet a feature of the app.
