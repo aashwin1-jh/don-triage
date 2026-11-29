@@ -60,8 +60,8 @@
     },
     "triage": {
       "priority": "high",
-      "rationale": "DRAFT for human review: the disease (avian influenza A(H5N1)) is on the profile's priority list, and the record describes a new_event in the United States of America with cases_total of 3 and deaths_total of 1. The who_risk_assessment is low for the general population and low to moderate for occupationally exposed people, which tempers urgency, but a death in a new event on a priority disease still warrants close watching.",
-      "follow_up": "Ask the analyst to confirm whether the affected area or exposure setting is relevant to the department's jurisdiction, check for occupational (animal or dairy) exposure links, and monitor for updates to cases_total and deaths_total.",
+      "rationale": "The disease, avian influenza A(H5N1), is a profile priority disease, and the event_stage is new_event with cases_total 3 and deaths_total 1 in the United States of America (countries). who_risk_assessment is low for the general population and low to moderate for occupational exposure, which tempers urgency.",
+      "follow_up": "Ask the analyst to confirm whether the cases involve occupational animal or dairy exposure in or near the state, and to review local surveillance and PPE guidance for exposed workers.",
       "fields_cited": [
         "disease",
         "countries",
@@ -143,17 +143,17 @@
       ]
     },
     "triage": {
-      "priority": "high",
-      "rationale": "The disease field (cVDPV1, a polio event) matches a priority disease in the profile, and event_stage is ongoing with cases_total of 3 in a cluster whose onset_or_notification_date shows recent paralysis onsets. Assessment is limited because who_risk_assessment and deaths_total are not_stated, and the record's cluster text mentions four AFP cases while cases_total says 3, so the case count is inconsistent. The countries field (Syrian Arab Republic) shows no listed travel link, which lowers direct exposure concern, but unvaccinated children are a vulnerable group in the profile.",
-      "follow_up": "DRAFT for human review: have an analyst reconcile the 3 vs 4 case discrepancy against the source report, check for any WHO risk assessment, and review state polio vaccination coverage in under-immunized children and AFP surveillance sensitivity.",
+      "priority": "medium",
+      "rationale": "Poliomyelitis (disease) is a profile priority disease and the event_stage is ongoing, but countries (Syrian Arab Republic) has no stated travel link. Assessment is limited by who_risk_assessment and deaths_total being not_stated, and cases_total (3) differs from the four AFP cases in the onset date text.",
+      "follow_up": "Ask the analyst to reconcile the case count discrepancy with the source report and check for any travel or importation links to Syrian Arab Republic.",
       "fields_cited": [
         "disease",
         "countries",
-        "onset_or_notification_date",
         "cases_total",
         "deaths_total",
         "event_stage",
-        "who_risk_assessment"
+        "who_risk_assessment",
+        "onset_or_notification_date"
       ],
       "label": "DRAFT for human review"
     },
@@ -235,8 +235,8 @@
     },
     "triage": {
       "priority": "medium",
-      "rationale": "DRAFT for human review: The record shows very large burden (cases_total 11,613; deaths_total 5,678) across countries DRC, Kenya and Nigeria, with who_risk_assessment very high in DRC and high for Kenya and Nigeria, and the event remains a PHEIC per who_advice. However, the disease (Bundibugyo virus disease) is not among the profile's priority diseases and none of the listed countries match the profile's travel links (Mexico, Canada, India, Philippines), so priority is set to medium; the assessment is limited because no risk level for the profile's jurisdiction is stated.",
-      "follow_up": "Have an epidemiologist confirm whether any travelers or links to DRC, Kenya or Nigeria exist for the jurisdiction and monitor for updated WHO Temporary Recommendations.",
+      "rationale": "The disease is Ebola disease, with very high who_risk_assessment in the Democratic Republic of the Congo, large cases_total (11,613) and deaths_total (5,678), and a PHEIC, but it is not a priority disease and countries lists no profile travel links. Assessment is limited because no risk level for the profile's jurisdiction is stated.",
+      "follow_up": "Ask an epidemiologist to check for any travel or import links to the listed countries and to monitor updated Temporary Recommendations for changes in who_advice.",
       "fields_cited": [
         "disease",
         "countries",

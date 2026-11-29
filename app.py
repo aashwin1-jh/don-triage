@@ -98,6 +98,8 @@ def record_detail(rec: dict) -> None:
     if tri:
         st.info(f"**{tri['label']}: {tri['priority'].upper()} priority.** {tri['rationale']}  \n"
                 f"Follow-up: {tri['follow_up']}  \nFields cited: {', '.join(tri['fields_cited'])}")
+        if tri.get("length_warning"):
+            st.caption(f"Note: this rationale is longer than the two-sentence rule ({tri['length_warning']}).")
     elif rec["status"] == "needs_human":
         st.error("Needs human review: this record failed verification twice, so no priority was drafted.")
         for problem in rec["verification"]["problems"]:
