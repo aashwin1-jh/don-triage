@@ -1,0 +1,76 @@
+# A6 lookup table: canonical name -> known variants (case and spacing are ignored).
+# Unknown names are NOT guessed: they are returned unchanged and logged to
+# data/output/unmapped_names.txt so you can add them here.
+diseases:
+  "Ebola disease":
+    - ebola virus disease
+    - evd
+    - ebola
+    - ebola disease caused by bundibugyo virus
+    - bundibugyo virus disease
+    - sudan virus disease
+  "Marburg virus disease": [marburg, marburg virus, mvd]
+  "Cholera": [cholera, vibrio cholerae]
+  "Measles": [measles, rubeola]
+  "Mpox": [mpox, monkeypox]
+  "Poliomyelitis":
+    - polio
+    - poliovirus
+    - wild poliovirus
+    - wild poliovirus type 1
+    - circulating vaccine-derived poliovirus
+    - circulating vaccine-derived poliovirus type 1
+    - circulating vaccine-derived poliovirus type 2
+    - cvdpv
+    - cvdpv1
+    - cvdpv2
+  "Avian influenza A(H5N1)":
+    - h5n1
+    - influenza a(h5n1)
+    - avian influenza a(h5n1)
+    - avian influenza h5n1
+    - highly pathogenic avian influenza a(h5n1)
+    - bird flu
+  "Avian influenza A(H5N6)": [h5n6, influenza a(h5n6), avian influenza a(h5n6)]
+  "Avian influenza A(H9N2)": [h9n2, influenza a(h9n2), avian influenza a(h9n2)]
+  "MERS-CoV":
+    - mers
+    - mers-cov
+    - middle east respiratory syndrome
+    - middle east respiratory syndrome (mers)
+    - middle east respiratory syndrome coronavirus
+  "Nipah virus infection": [nipah, nipah virus, nipah virus disease]
+  "Dengue": [dengue, dengue fever, dengue virus disease]
+  "Yellow fever": [yellow fever]
+  "Lassa fever": [lassa, lassa fever]
+  "Chikungunya": [chikungunya, chikungunya virus disease, chikv]
+  "Diphtheria": [diphtheria]
+  "Meningitis": [meningitis, meningococcal disease, meningococcal meningitis]
+  "Rift Valley fever": [rift valley fever, rvf]
+  "Crimean-Congo haemorrhagic fever":
+    - cchf
+    - crimean-congo haemorrhagic fever
+    - crimean-congo hemorrhagic fever
+  "Zika virus disease": [zika, zika virus, zika virus disease]
+  "Oropouche virus disease": [oropouche, oropouche virus disease]
+
+# WHO's own spellings first, then common short forms.
+countries:
+  "United States of America": [united states, usa, us, u.s., united states of america]
+  "United Kingdom": [uk, united kingdom, united kingdom of great britain and northern ireland]
+  "Democratic Republic of the Congo": [drc, dr congo, democratic republic of the congo, congo (democratic republic of the)]
+  "Republic of the Congo": [congo, republic of the congo, congo (republic of the)]
+  "Türkiye": [turkey, turkiye, türkiye]
+  "Viet Nam": [vietnam, viet nam]
+  "Lao People's Democratic Republic": [laos, lao pdr, lao people's democratic republic]
+  "Republic of Korea": [south korea, korea, republic of korea]
+  "Democratic People's Republic of Korea": [north korea, democratic people's republic of korea]
+  "Syrian Arab Republic": [syria, syrian arab republic]
+  "Russian Federation": [russia, russian federation]
+  "Côte d'Ivoire": [ivory coast, cote d'ivoire, côte d'ivoire]
+  "occupied Palestinian territory": [palestine, occupied palestinian territory, state of palestine]
+  "Bolivia (Plurinational State of)": [bolivia, bolivia (plurinational state of)]
+  "Venezuela (Bolivarian Republic of)": [venezuela, venezuela (bolivarian republic of)]
+  "Iran (Islamic Republic of)": [iran, iran (islamic republic of)]
+  "United Republic of Tanzania": [tanzania, united republic of tanzania]
+  "Netherlands (Kingdom of the)": [netherlands, the netherlands, netherlands (kingdom of the)]

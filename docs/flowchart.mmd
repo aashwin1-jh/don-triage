@@ -1,0 +1,23 @@
+flowchart TD
+  A["WHO Disease Outbreak News API<br/>(public data)"] -->|raw items| B["fetch + cache<br/>code"]
+  B -->|HTML sections| C["clean text<br/>code"]
+  C -->|report text| D["Agent 1: Extractor<br/>Claude Sonnet 5.5"]
+  D -->|draft record + quotes| E{"Agent 2: Verifier<br/>code checks, then Opus 5.5<br/>on flagged fields only"}
+  E -->|fail: reasons, retry once| D
+  E -->|pass| F["normalize names<br/>code lookup table"]
+  F -->|verified record| G["Agent 3: Triage<br/>Claude Sonnet 5.5"]
+  G -->|DRAFT priority| J["Briefing writer<br/>Claude Sonnet 5.5, once per run<br/>sees six fields only"]
+  J -->|briefing.md| H["Human review<br/>analyst signs off"]
+  E -->|fails twice: needs_human| H
+  H --> I["records.json + digest + Streamlit app<br/>audit log of every model call"]
+
+  classDef data fill:#dbeafe,stroke:#2563eb,color:#111
+  classDef code fill:#e5e7eb,stroke:#6b7280,color:#111
+  classDef claude fill:#dcfce7,stroke:#16a34a,color:#111
+  classDef human fill:#ffedd5,stroke:#ea580c,color:#111
+  classDef guard fill:#ede9fe,stroke:#7c3aed,color:#111
+  class A,I data
+  class B,C,F code
+  class D,G,J claude
+  class E guard
+  class H human

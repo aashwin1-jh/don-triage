@@ -1,0 +1,7 @@
+# Illustrative audience profile for Agent 3 (triage). Not a real agency.
+# Priority is relative to who is asking; edit this to describe a different audience.
+name: Illustrative state health department
+priority_diseases: [measles, avian influenza, mpox, polio, cholera]
+travel_links: [Mexico, Canada, India, Philippines]
+vulnerable_populations: [unvaccinated children, immunocompromised adults]
+notes: Draft priorities only. A human epidemiologist decides.
