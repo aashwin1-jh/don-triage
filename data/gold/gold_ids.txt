@@ -1,0 +1,29 @@
+# Reports in the hand-labeled gold set (one id per line; edit freely, then re-run make_template).
+# Chosen for variety from the 40 newest WHO DONs, using titles and dates only (no model output):
+# single- and multi-country events, first notifications and updates, an outbreak series
+# followed over time (Ebola/Bundibugyo, hantavirus cluster), and many different diseases.
+2026-DON630
+2026-DON629
+2026-DON628
+2026-DON627
+2026-DON626
+2026-DON624
+2026-DON623
+2026-DON622
+middle-east-respiratory-syndrome-coronavirus---kingdom-of-saudi-arabia
+2026-DON620
+2026-DON613
+2026-DON611
+2026-DON610
+2026-DON609
+2026-DON602
+2026-DON601
+2026-DON599
+2026-DON598
+2026-DON597
+2026-DON596
+2026-DON595
+2026-DON594
+2026-DON593
+2026-DON592
+2025-DON591

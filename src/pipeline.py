@@ -124,9 +124,23 @@ def main() -> None:
     parser.add_argument("--extract-model", help=f"override extractor (default {config.EXTRACT_MODEL})")
     parser.add_argument("--no-level2", action="store_true", help="skip Opus checks (flags become problems)")
     parser.add_argument("--no-briefing", action="store_true", help="skip the end-of-run briefing call")
+    parser.add_argument("--gold", action="store_true",
+                        help="process exactly the gold-set reports (data/gold/gold_ids.txt)")
     args = parser.parse_args()
-    run(args.limit, args.ids, args.force, args.extract_model, not args.no_level2,
-        briefing=not args.no_briefing)
+    ids, limit = args.ids, args.limit
+    if args.gold:
+        ids = gold_ids()
+        limit = len(ids)
+        print(f"Gold set: {limit} reports (already-processed ones are skipped unless --force)")
+    run(limit, ids, args.force, args.extract_model, not args.no_level2, briefing=not args.no_briefing)
+
+
+def gold_ids() -> list:
+    """Ids from data/gold/gold_ids.txt (comments and blank lines ignored)."""
+    path = config.GOLD_PATH.parent / "gold_ids.txt"
+    if not path.exists():
+        raise SystemExit(f"{path} not found.")
+    return [ln.strip() for ln in path.read_text().splitlines() if ln.strip() and not ln.startswith("#")]
 
 
 if __name__ == "__main__":
